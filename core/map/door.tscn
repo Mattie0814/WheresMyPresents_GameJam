@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://xrarqmxiti5e"]
+
+[ext_resource type="Texture2D" uid="uid://dt8vnarclrn73" path="res://assets/test_assets/debug_tilemap.png" id="1_ol1dk"]
+[ext_resource type="Script" uid="uid://byg6638wb50qq" path="res://core/map/door.gd" id="1_wijbc"]
+[ext_resource type="PackedScene" uid="uid://b4iq0rneorqjt" path="res://core/interaction_area.tscn" id="3_dv0pv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ffog4"]
+atlas = ExtResource("1_ol1dk")
+region = Rect2(32, 48, 16, 32)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dv0pv"]
+radius = 16.0
+height = 36.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rsdj7"]
+size = Vector2(6, 31)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_ffog4"]
+polygon = PackedVector2Array(-3, -29, 4, -29, 4, 4, -3, 4)
+
+[node name="Door" type="Node2D" unique_id=1457992954]
+script = ExtResource("1_wijbc")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1680381405]
+texture_filter = 1
+texture = SubResource("AtlasTexture_ffog4")
+offset = Vector2(0, -12.51)
+
+[node name="InteractionArea" parent="." unique_id=1950238010 node_paths=PackedStringArray("sprite", "interactable_node") instance=ExtResource("3_dv0pv")]
+collision_layer = 0
+sprite = NodePath("../Sprite2D")
+interactable_node = NodePath("..")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=1638928099]
+position = Vector2(0, -12)
+shape = SubResource("CapsuleShape2D_dv0pv")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1845300953]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1948187687]
+position = Vector2(0, -12.5)
+shape = SubResource("RectangleShape2D_rsdj7")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="." unique_id=381659298]
+occluder = SubResource("OccluderPolygon2D_ffog4")

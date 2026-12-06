@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bygtti40xw53k"]
+
+[ext_resource type="PackedScene" uid="uid://urgcl10kn805" path="res://core/map/temp_map.tscn" id="1_8uwbq"]
+[ext_resource type="PackedScene" uid="uid://f1ggeqk0tix7" path="res://core/entities/player/player_controller.tscn" id="2_xgk6v"]
+[ext_resource type="Script" uid="uid://didctbbtgijyh" path="res://core/camera_2d.gd" id="3_xgk6v"]
+
+[node name="Root" type="Node" unique_id=197617738]
+
+[node name="TempMap" parent="." unique_id=1615296413 instance=ExtResource("1_8uwbq")]
+
+[node name="Player" parent="." unique_id=506498145 instance=ExtResource("2_xgk6v")]
+position = Vector2(17, 77)
+
+[node name="PlayerCam" type="Camera2D" parent="." unique_id=818222690]
+position = Vector2(134, 148)
+zoom = Vector2(3, 3)
+script = ExtResource("3_xgk6v")

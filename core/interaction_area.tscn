@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://b4iq0rneorqjt"]
+
+[ext_resource type="Script" uid="uid://ghur3m765d2u" path="res://core/interaction_area.gd" id="1_gpjon"]
+
+[node name="InteractionArea" type="Area2D" unique_id=1950238010]
+collision_layer = 2
+input_pickable = false
+script = ExtResource("1_gpjon")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

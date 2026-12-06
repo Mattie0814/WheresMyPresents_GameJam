@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://ciagld6b615l7"]
+
+[ext_resource type="Script" uid="uid://u3txqgsyy4dj" path="res://core/entities/plants/plant_pot.gd" id="1_gbn00"]
+[ext_resource type="Texture2D" uid="uid://cqvxyqv0c8ppv" path="res://core/entities/plants/plant_pot.png" id="1_ql1s4"]
+[ext_resource type="Texture2D" uid="uid://beket1h7a1o8u" path="res://assets/test_assets/Point_Light.jpg" id="3_er5ui"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_er5ui"]
+light_mode = 2
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ffog4"]
+
+[node name="Pot" type="CharacterBody2D" unique_id=1759762143]
+light_mask = 2
+material = SubResource("CanvasItemMaterial_er5ui")
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1_gbn00")
+
+[node name="PotTexture" type="Sprite2D" parent="." unique_id=298865211]
+texture_filter = 1
+use_parent_material = true
+texture = ExtResource("1_ql1s4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=411241380]
+shape = SubResource("CircleShape2D_ffog4")
+
+[node name="EditorLight" type="PointLight2D" parent="." unique_id=954832956]
+editor_only = true
+range_item_cull_mask = 3
+shadow_item_cull_mask = 3
+texture = ExtResource("3_er5ui")

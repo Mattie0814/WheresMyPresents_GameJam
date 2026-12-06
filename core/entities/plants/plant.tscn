@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://bemvl8dajinkx"]
+
+[ext_resource type="Script" uid="uid://bmapqhlf3mmre" path="res://core/entities/plants/plant.gd" id="1_5s67o"]
+[ext_resource type="Texture2D" uid="uid://def4f3j060pkw" path="res://core/entities/plants/test_plant.png" id="2_ipgo6"]
+[ext_resource type="Texture2D" uid="uid://beket1h7a1o8u" path="res://assets/test_assets/Point_Light.jpg" id="3_722g3"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_5s67o"]
+light_mode = 2
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ffog4"]
+radius = 84.0
+
+[node name="Plant" type="Node2D" unique_id=491330867]
+material = SubResource("CanvasItemMaterial_5s67o")
+script = ExtResource("1_5s67o")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=411807107]
+light_mask = 2
+texture_filter = 1
+use_parent_material = true
+texture = ExtResource("2_ipgo6")
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=1430904342]
+collision_layer = 0
+collision_mask = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=63887038]
+shape = SubResource("CircleShape2D_ffog4")
+
+[node name="EditorLight" type="PointLight2D" parent="." unique_id=1333129268]
+editor_only = true
+range_item_cull_mask = 3
+shadow_item_cull_mask = 3
+texture = ExtResource("3_722g3")
+
+[node name="Cooldown" type="Timer" parent="." unique_id=1143638905]
+one_shot = true
+autostart = true

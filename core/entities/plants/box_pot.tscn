@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://cbr3wxley0h61"]
+
+[ext_resource type="Script" uid="uid://frfxvo5easri" path="res://core/entities/plants/box_pot.gd" id="1_6s6de"]
+[ext_resource type="Texture2D" uid="uid://b5hg2tqfbqitw" path="res://core/entities/plants/plant_crate.png" id="2_bx51j"]
+[ext_resource type="Texture2D" uid="uid://beket1h7a1o8u" path="res://assets/test_assets/Point_Light.jpg" id="3_2nms0"]
+[ext_resource type="PackedScene" uid="uid://b4iq0rneorqjt" path="res://core/interaction_area.tscn" id="4_igniy"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_m5ucy"]
+light_mode = 2
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6s6de"]
+size = Vector2(16, 16)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ffog4"]
+radius = 23.0
+
+[node name="BoxPot" type="CharacterBody2D" unique_id=1858825089]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1_6s6de")
+
+[node name="PotTexture" type="Sprite2D" parent="." unique_id=910431136]
+light_mask = 2
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_m5ucy")
+texture = ExtResource("2_bx51j")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=519159049]
+shape = SubResource("RectangleShape2D_6s6de")
+
+[node name="EditorLight" type="PointLight2D" parent="." unique_id=1108922244]
+editor_only = true
+range_item_cull_mask = 3
+shadow_item_cull_mask = 3
+texture = ExtResource("3_2nms0")
+
+[node name="InteractionArea" parent="." unique_id=1950238010 node_paths=PackedStringArray("sprite", "interactable_node") instance=ExtResource("4_igniy")]
+sprite = NodePath("../PotTexture")
+interactable_node = NodePath("..")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=369064606]
+shape = SubResource("CircleShape2D_ffog4")
