@@ -44,13 +44,13 @@ func get_closest_area() -> InteractionArea:
 	return closest
 
 
-func add_interactable(text: String, intr_duration: float, callback: Callable, owner: Node = null) -> void:
-	var key = text if owner == null else "%s@%d" % [text, owner.get_instance_id()]
+func add_interactable(text: String, intr_duration: float, callback: Callable, _owner: Node = null) -> void:
+	var key = text if _owner == null else "%s@%d" % [text, _owner.get_instance_id()]
 	interactables[key] = {
 		"Text": text,
 		"IntrDuration": intr_duration,
 		"Callback": callback,
-		"Owner": owner
+		"Owner": _owner
 	}
 
 

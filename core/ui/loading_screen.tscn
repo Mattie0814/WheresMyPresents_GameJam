@@ -1,0 +1,169 @@
+[gd_scene format=3 uid="uid://ddad3mwoqle13"]
+
+[ext_resource type="Script" uid="uid://issncg088woi" path="res://core/ui/loading_screen.gd" id="1_6h2ni"]
+[ext_resource type="Shader" uid="uid://fatqilegl0ju" path="res://assets/test_assets/transition.gdshader" id="2_0twal"]
+[ext_resource type="Texture2D" uid="uid://cjrbf6nq6rdmn" path="res://assets/test_assets/Health_Bar_Background.png" id="2_ke722"]
+[ext_resource type="Texture2D" uid="uid://bfllc0db5ygpp" path="res://assets/test_assets/Bar_Extra.png" id="3_0twal"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_d6q25"]
+shader = ExtResource("2_0twal")
+shader_parameter/use_sprite_alpha = true
+shader_parameter/use_transition_texture = false
+shader_parameter/transition_type = 0
+shader_parameter/position = Vector2(0.5, 0.5)
+shader_parameter/invert = false
+shader_parameter/grid_size = Vector2(1, 1)
+shader_parameter/rotation_angle = 0.0
+shader_parameter/stagger = Vector2(0, 0)
+shader_parameter/stagger_frequency = Vector2i(2, 2)
+shader_parameter/flip_frequency = Vector2i(1, 1)
+shader_parameter/basic_feather = 0.5
+shader_parameter/use_mask_size = false
+shader_parameter/mask_size = Vector2(100, 100)
+shader_parameter/edges = 6
+shader_parameter/shape_feather = 0.1
+shader_parameter/sectors = 1
+shader_parameter/clock_feather = 0.0
+shader_parameter/progress = -1.0
+shader_parameter/progress_bias = Vector2(0, 0)
+
+[sub_resource type="Animation" id="Animation_kf5er"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ProgressBar:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Transition:material:shader_parameter/progress")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-1.0]
+}
+
+[sub_resource type="Animation" id="Animation_uc8xk"]
+resource_name = "start_load"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ProgressBar:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Transition:material:shader_parameter/progress")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.2, -1.0]
+}
+
+[sub_resource type="Animation" id="Animation_1wjjt"]
+resource_name = "transition"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ProgressBar:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.5),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Transition:material:shader_parameter/progress")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-1.0, 1.2]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_m4p4w"]
+_data = {
+&"RESET": SubResource("Animation_kf5er"),
+&"start_load": SubResource("Animation_uc8xk"),
+&"transition": SubResource("Animation_1wjjt")
+}
+
+[node name="LoadingScreen" type="CanvasLayer" unique_id=874830890]
+layer = 20
+script = ExtResource("1_6h2ni")
+
+[node name="Transition" type="ColorRect" parent="." unique_id=1860129708]
+material = SubResource("ShaderMaterial_d6q25")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="ProgressBar" type="TextureProgressBar" parent="." unique_id=277975365]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 512.0
+offset_top = 124.0
+offset_right = 640.0
+offset_bottom = 1148.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 1.5707964
+fill_mode = 3
+texture_under = ExtResource("2_ke722")
+texture_progress = ExtResource("3_0twal")
+tint_progress = Color(0.7554169, 0.61055017, 0.73337764, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=241156966]
+libraries/ = SubResource("AnimationLibrary_m4p4w")
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

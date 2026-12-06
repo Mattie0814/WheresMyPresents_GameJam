@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://7p44q5wgw8de"]
+
+[ext_resource type="Script" uid="uid://cwvok1vpngiwh" path="res://core/map/item_pickup.gd" id="1_5heun"]
+[ext_resource type="PackedScene" uid="uid://b4iq0rneorqjt" path="res://core/interaction_area.tscn" id="2_5heun"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_b8t6d"]
+radius = 8.0
+
+[node name="ItemPickup" type="Node2D" unique_id=1045230176]
+script = ExtResource("1_5heun")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1078136938]
+texture_filter = 1
+
+[node name="InteractionArea" parent="." unique_id=1950238010 node_paths=PackedStringArray("sprite", "interactable_node") instance=ExtResource("2_5heun")]
+sprite = NodePath("../Sprite2D")
+interactable_node = NodePath("..")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=527807984]
+shape = SubResource("CircleShape2D_b8t6d")

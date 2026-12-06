@@ -1,5 +1,10 @@
 extends Node2D
 
+@onready var intr_display = %InteractionDisplay
+@onready var intr_text = %IntrText
+@onready var outer_ring = %OuterRing
+@onready var player = get_tree().get_first_node_in_group("Player")
+
 @export_category("Effect")
 @export var sprite_hover_mod: Color = Color(1.5, 1.4, 1.2, 1)
 @export var intr_display_hover_mod: Color = Color(1, 1, 1, 1)
@@ -10,17 +15,6 @@ extends Node2D
 @export var outer_ring_transition_speed: float = 10
 @export var lift_speed: float = 3
 @export var shift_speed: float = 15
-@export_category("Base")
-@onready var intr_display = %InteractionDisplay
-@onready var intr_text = %IntrText
-@onready var outer_ring = %OuterRing
-@export_category("Fade Settings")
-@export var alpha_start: float = 0
-@export var alpha_end: float = 1
-@export var fade_speed: float = 7.0
-
-@onready var rings = $Rings
-@onready var player = get_tree().get_first_node_in_group("Player")
 
 var sprite_original_mod: Color
 var sprite_target_mod: Color
@@ -189,8 +183,8 @@ func get_interactable_by_index(index: int) -> String:
 	var closest_area = InteractionManager.get_closest_area()
 	for key in InteractionManager.interactables:
 		var interactable = InteractionManager.interactables[key]
-		var owner = interactable.get("Owner")
-		if owner != null and owner != closest_area:
+		var _owner = interactable.get("Owner")
+		if _owner != null and _owner != closest_area:
 			continue
 		i += 1
 		if i == index:

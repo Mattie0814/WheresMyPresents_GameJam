@@ -18,6 +18,9 @@ config/icon="res://icon.svg"
 [autoload]
 
 InteractionManager="*uid://dus6xfuoo6txk"
+LevelManager="*uid://bhewmsroyk5ct"
+LoadingScreenManager="*uid://cl74y8mhson8o"
+GameManager="*uid://d0ct0q4ejsg31"
 
 [display]
 

@@ -1,17 +1,42 @@
 [gd_scene format=3 uid="uid://bygtti40xw53k"]
 
-[ext_resource type="PackedScene" uid="uid://urgcl10kn805" path="res://core/map/temp_map.tscn" id="1_8uwbq"]
-[ext_resource type="PackedScene" uid="uid://f1ggeqk0tix7" path="res://core/entities/player/player_controller.tscn" id="2_xgk6v"]
-[ext_resource type="Script" uid="uid://didctbbtgijyh" path="res://core/camera_2d.gd" id="3_xgk6v"]
+[ext_resource type="Script" uid="uid://03xqjv28w2fh" path="res://core/root.gd" id="1_vjmbu"]
+[ext_resource type="PackedScene" uid="uid://f1ggeqk0tix7" path="res://core/entities/player/player_controller.tscn" id="2_vjmbu"]
+[ext_resource type="Script" uid="uid://didctbbtgijyh" path="res://core/camera_2d.gd" id="3_4uwrr"]
+[ext_resource type="PackedScene" uid="uid://cvtq8b23hhdmy" path="res://core/ui/main_menu.tscn" id="4_vjmbu"]
 
-[node name="Root" type="Node" unique_id=197617738]
+[node name="Root" type="Node" unique_id=197617738 groups=["Root"]]
+script = ExtResource("1_vjmbu")
 
-[node name="TempMap" parent="." unique_id=1615296413 instance=ExtResource("1_8uwbq")]
+[node name="MapContainer" type="Node" parent="." unique_id=529398081]
 
-[node name="Player" parent="." unique_id=506498145 instance=ExtResource("2_xgk6v")]
-position = Vector2(17, 77)
+[node name="PlayerContainer" type="Node" parent="." unique_id=1529978808]
 
-[node name="PlayerCam" type="Camera2D" parent="." unique_id=818222690]
-position = Vector2(134, 148)
+[node name="Player" parent="PlayerContainer" unique_id=506498145 instance=ExtResource("2_vjmbu")]
+position = Vector2(-108, 353)
+
+[node name="PlayerCam" type="Camera2D" parent="PlayerContainer" unique_id=1496070141 groups=["PlayerCam"]]
+position = Vector2(-55, 171)
+enabled = false
 zoom = Vector2(3, 3)
-script = ExtResource("3_xgk6v")
+script = ExtResource("3_4uwrr")
+
+[node name="MainMenu" parent="." unique_id=275299248 instance=ExtResource("4_vjmbu")]
+
+[node name="Hud" type="CanvasLayer" parent="." unique_id=702923780 groups=["Hud"]]
+
+[node name="ItemContainer" type="Control" parent="Hud" unique_id=1524938357]
+layout_mode = 3
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+
+[node name="HBoxContainer" type="VBoxContainer" parent="Hud/ItemContainer" unique_id=1308024840]
+texture_filter = 1
+layout_mode = 0
+offset_right = 132.0
+offset_bottom = 132.0
+alignment = 2

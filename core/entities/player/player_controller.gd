@@ -1,4 +1,3 @@
-
 extends CharacterBody2D
 class_name PlayerController
 
@@ -18,9 +17,7 @@ func _process(_delta):
 
 
 func _physics_process(_delta):
-	var input_dir := Input.get_vector(
-		"move_left", "move_right", "move_up", "move_down"
-	)
+	var input_dir := Input.get_vector("move_left", "move_right", "move_up", "move_down"	)
 	
 	velocity = input_dir * movement_speed
 	move_and_slide()

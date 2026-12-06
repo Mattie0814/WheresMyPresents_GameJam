@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://cvtq8b23hhdmy"]
+
+[ext_resource type="Script" uid="uid://fm0gkd1guyh2" path="res://core/ui/main_menu.gd" id="1_sl14k"]
+[ext_resource type="Script" uid="uid://bjfo0nvigjmdu" path="res://core/ui/button_effect.gd" id="2_5v4om"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_b8t6d"]
+font_size = 64
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
+
+[node name="MainMenu" type="CanvasLayer" unique_id=275299248]
+script = ExtResource("1_sl14k")
+
+[node name="Panel" type="Panel" parent="." unique_id=1352211697]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=34733289]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -347.0
+offset_top = -123.0
+offset_right = 347.0
+offset_bottom = 123.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 55
+
+[node name="Title" type="Label" parent="Panel/VBoxContainer" unique_id=402804863]
+layout_mode = 2
+text = "WHERES MY PRESENTS"
+label_settings = SubResource("LabelSettings_b8t6d")
+
+[node name="PlayButton" type="Button" parent="Panel/VBoxContainer" unique_id=831884140]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 48
+text = "PLAY"
+
+[node name="ButtonEffect" type="Node" parent="Panel/VBoxContainer/PlayButton" unique_id=1707986164]
+script = ExtResource("2_5v4om")
+scale_offset = Vector2(1.1, 1.1)
+rotation_offset = 1.0
+anim_duration = 0.2
+
+[node name="QuitButton" type="Button" parent="Panel/VBoxContainer" unique_id=552716100]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 48
+text = "QUIT"
+
+[node name="ButtonEffect" type="Node" parent="Panel/VBoxContainer/QuitButton" unique_id=2118633987]
+script = ExtResource("2_5v4om")
+scale_offset = Vector2(1.1, 1.1)
+rotation_offset = 1.0
+anim_duration = 0.2

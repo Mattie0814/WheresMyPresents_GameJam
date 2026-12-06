@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dodcc85ilx3x4"]
+
+[ext_resource type="Script" uid="uid://bk6lwffoo518d" path="res://core/map/transition_zone.gd" id="1_4t864"]
+
+[node name="TransitionZone" type="Area2D" unique_id=223594784]
+z_index = 1
+collision_layer = 2
+script = ExtResource("1_4t864")
