@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://bm3vkvll23ag6" path="res://core/entities/player/player_controller.gd" id="1_0d1h8"]
 [ext_resource type="Texture2D" uid="uid://dwh4uq6lb5she" path="res://core/entities/player/player.png" id="2_xqmka"]
-[ext_resource type="Texture2D" uid="uid://bhi0qbfxxby4g" path="res://assets/test_assets/Cone_Light.png" id="3_ucso6"]
 [ext_resource type="Texture2D" uid="uid://beket1h7a1o8u" path="res://assets/test_assets/Point_Light.jpg" id="4_oho0v"]
 [ext_resource type="Script" uid="uid://clpbld743m75g" path="res://core/ui/interaction_display.gd" id="5_ahlvq"]
 [ext_resource type="Texture2D" uid="uid://c0nrnwhekpfcw" path="res://core/ui/InteractInner.png" id="5_y8f7a"]
@@ -481,24 +480,16 @@ texture = ExtResource("2_xqmka")
 target_position = Vector2(210, 0)
 collision_mask = 14
 
-[node name="VisionCone" type="PointLight2D" parent="UiContainer" unique_id=176225506]
-position = Vector2(0, 4)
-energy = 0.3
-range_item_cull_mask = 3
-shadow_enabled = true
-shadow_item_cull_mask = 3
-texture = ExtResource("3_ucso6")
-texture_scale = 2.0
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1945513259]
 shape = SubResource("CircleShape2D_ffog4")
 
 [node name="VisionRadius" type="PointLight2D" parent="." unique_id=978251372]
-energy = 0.2
-range_item_cull_mask = 3
+energy = 0.5
+range_item_cull_mask = 7
 shadow_enabled = true
 shadow_item_cull_mask = 3
 texture = ExtResource("4_oho0v")
+texture_scale = 2.0
 
 [node name="InteractionDisplay" type="Node2D" parent="." unique_id=312017741]
 unique_name_in_owner = true

@@ -3,10 +3,18 @@
 [ext_resource type="Script" uid="uid://cm1q3x41rxvor" path="res://core/entities/enemy/elf.gd" id="1_0w6ni"]
 [ext_resource type="Texture2D" uid="uid://b4mkmk1dv4pdx" path="res://icon.svg" id="2_rp6ug"]
 [ext_resource type="Texture2D" uid="uid://c4u1pe1t74c4t" path="res://core/entities/enemy/highlight.png" id="3_7oq44"]
+[ext_resource type="Texture2D" uid="uid://bhi0qbfxxby4g" path="res://assets/test_assets/Cone_Light.png" id="3_sppp6"]
 [ext_resource type="Texture2D" uid="uid://beket1h7a1o8u" path="res://assets/test_assets/Point_Light.jpg" id="4_rp6ug"]
 
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_0w6ni"]
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_rp6ug"]
 light_mode = 2
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_b8t6d"]
+points = PackedVector2Array(0, 0, 120, -104, 120, 110)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_7oq44"]
+blend_mode = 1
+light_mode = 1
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ffog4"]
 radius = 7.071068
@@ -15,19 +23,42 @@ radius = 7.071068
 radius = 40.0
 
 [node name="Elf" type="CharacterBody2D" unique_id=1962960303]
-material = SubResource("CanvasItemMaterial_0w6ni")
 collision_layer = 4
 collision_mask = 6
 script = ExtResource("1_0w6ni")
+movement_speed = 30.0
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1520914662]
-use_parent_material = true
+[node name="UiContainer" type="Node2D" parent="." unique_id=1521629701]
+
+[node name="Sprite2D" type="Sprite2D" parent="UiContainer" unique_id=1520914662]
+light_mask = 2
+visibility_layer = 2
+material = SubResource("CanvasItemMaterial_rp6ug")
 scale = Vector2(0.1, 0.1)
 texture = ExtResource("2_rp6ug")
 
+[node name="VisionCone" type="PointLight2D" parent="UiContainer" unique_id=655384003]
+visible = false
+light_mask = 0
+visibility_layer = 4
+position = Vector2(-6, 2)
+color = Color(1, 0, 0, 1)
+energy = 0.3
+shadow_enabled = true
+shadow_color = Color(1, 0, 0, 0)
+texture = ExtResource("3_sppp6")
+texture_scale = 2.0
+
+[node name="VisionHitbox" type="Area2D" parent="UiContainer" unique_id=350057309]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UiContainer/VisionHitbox" unique_id=1561100032]
+shape = SubResource("ConvexPolygonShape2D_b8t6d")
+
 [node name="Highlight" type="Sprite2D" parent="." unique_id=889551330]
 visible = false
+light_mask = 8
 texture_filter = 1
+material = SubResource("CanvasItemMaterial_7oq44")
 texture = ExtResource("3_7oq44")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=853255182]
@@ -45,3 +76,16 @@ collision_mask = 6
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HighlightArea" unique_id=262156997]
 shape = SubResource("CircleShape2D_rp6ug")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=615405745]
+path_desired_distance = 1.0
+target_desired_distance = 1.0
+avoidance_enabled = true
+radius = 5.0
+debug_enabled = true
+debug_path_custom_color = Color(1, 0, 0, 1)
+
+[node name="MoveCooldown" type="Timer" parent="." unique_id=574355300]
+wait_time = 2.0
+one_shot = true
+autostart = true

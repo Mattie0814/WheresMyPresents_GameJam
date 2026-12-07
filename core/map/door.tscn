@@ -45,3 +45,6 @@ shape = SubResource("RectangleShape2D_rsdj7")
 
 [node name="LightOccluder2D" type="LightOccluder2D" parent="." unique_id=381659298]
 occluder = SubResource("OccluderPolygon2D_ffog4")
+
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="." unique_id=1915762636]
+vertices = PackedVector2Array(-3, -29, 4, -29, 4, 4, -3, 4)

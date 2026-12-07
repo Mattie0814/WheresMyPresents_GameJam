@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://1pchgervxi1b"]
+
+[ext_resource type="Script" uid="uid://bwbm48ual6a5m" path="res://core/ui/hud.gd" id="1_vgtk0"]
+[ext_resource type="Texture2D" uid="uid://def4f3j060pkw" path="res://core/entities/plants/test_plant.png" id="2_rrs5c"]
+
+[node name="Hud" type="CanvasLayer" unique_id=1072105700 groups=["Hud"]]
+script = ExtResource("1_vgtk0")
+
+[node name="ItemContainer" type="Control" parent="." unique_id=1383913875]
+layout_mode = 3
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+
+[node name="HBoxContainer" type="VBoxContainer" parent="ItemContainer" unique_id=2112915231]
+texture_filter = 1
+layout_mode = 0
+offset_right = 132.0
+offset_bottom = 132.0
+alignment = 2
+
+[node name="Control" type="Control" parent="." unique_id=194436792]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -40.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control" unique_id=1878980958]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -328.0
+offset_top = -128.0
+offset_right = 328.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Plant1" type="TextureRect" parent="Control/HBoxContainer" unique_id=3482282]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+texture = ExtResource("2_rrs5c")
+
+[node name="Plant2" type="TextureRect" parent="Control/HBoxContainer" unique_id=1198819608]
+self_modulate = Color(0, 0, 1, 1)
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+texture = ExtResource("2_rrs5c")
+
+[node name="Plant3" type="TextureRect" parent="Control/HBoxContainer" unique_id=362186764]
+self_modulate = Color(0, 1, 0, 1)
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+texture = ExtResource("2_rrs5c")
+
+[node name="Plant4" type="TextureRect" parent="Control/HBoxContainer" unique_id=965613789]
+self_modulate = Color(1, 0, 0, 1)
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+texture = ExtResource("2_rrs5c")
+
+[node name="Plant5" type="TextureRect" parent="Control/HBoxContainer" unique_id=465239034]
+self_modulate = Color(1, 1, 0, 1)
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+texture = ExtResource("2_rrs5c")

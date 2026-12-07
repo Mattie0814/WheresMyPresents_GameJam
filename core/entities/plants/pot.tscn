@@ -11,14 +11,15 @@ light_mode = 2
 
 [node name="Pot" type="CharacterBody2D" unique_id=1759762143]
 light_mask = 2
-material = SubResource("CanvasItemMaterial_er5ui")
 collision_layer = 8
 collision_mask = 0
 script = ExtResource("1_gbn00")
 
 [node name="PotTexture" type="Sprite2D" parent="." unique_id=298865211]
+light_mask = 2
+visibility_layer = 2
 texture_filter = 1
-use_parent_material = true
+material = SubResource("CanvasItemMaterial_er5ui")
 texture = ExtResource("1_ql1s4")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=411241380]
@@ -29,3 +30,6 @@ editor_only = true
 range_item_cull_mask = 3
 shadow_item_cull_mask = 3
 texture = ExtResource("3_er5ui")
+
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="." unique_id=1884352023]
+radius = 10.0

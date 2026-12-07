@@ -29,9 +29,9 @@ func handle_text(area: InteractionArea = null):
 	InteractionManager.clear_interactables_for_area(area)
 	
 	if is_dragging:
-		InteractionManager.add_interactable("Drop Pot", 1.0, Callable(self, "_stop_drag"), area)
+		InteractionManager.add_interactable("Drop Pot", 0.2, Callable(self, "_stop_drag"), area)
 	else:
-		InteractionManager.add_interactable("Drag Pot", 1.0, Callable(self, "_start_drag"), area)
+		InteractionManager.add_interactable("Drag Pot", 0.2, Callable(self, "_start_drag"), area)
 
 
 func _start_drag() -> void:
