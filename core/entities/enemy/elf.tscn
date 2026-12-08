@@ -3,14 +3,24 @@
 [ext_resource type="Script" uid="uid://cm1q3x41rxvor" path="res://core/entities/enemy/elf.gd" id="1_0w6ni"]
 [ext_resource type="Texture2D" uid="uid://b4mkmk1dv4pdx" path="res://icon.svg" id="2_rp6ug"]
 [ext_resource type="Texture2D" uid="uid://c4u1pe1t74c4t" path="res://core/entities/enemy/highlight.png" id="3_7oq44"]
-[ext_resource type="Texture2D" uid="uid://bhi0qbfxxby4g" path="res://assets/test_assets/Cone_Light.png" id="3_sppp6"]
-[ext_resource type="Texture2D" uid="uid://beket1h7a1o8u" path="res://assets/test_assets/Point_Light.jpg" id="4_rp6ug"]
+[ext_resource type="Shader" uid="uid://bxuchnfqac6sr" path="res://core/entities/enemy/vision_outline.gdshader" id="3_sppp6"]
+[ext_resource type="Texture2D" uid="uid://bhi0qbfxxby4g" path="res://assets/test_assets/Cone_Light.png" id="4_7oq44"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_rp6ug"]
 light_mode = 2
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_b8t6d"]
+shader = ExtResource("3_sppp6")
+shader_parameter/cone_angle = 100.0000047025
+shader_parameter/aim_degrees = 0.0
+shader_parameter/radius = 0.39800001727506
+shader_parameter/outline_width = 0.008
+shader_parameter/softness = 0.003
+shader_parameter/outline_color = Color(1, 0, 0, 0.7137255)
+shader_parameter/fill_color = Color(1, 0, 0, 0.4509804)
+
 [sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_b8t6d"]
-points = PackedVector2Array(0, 0, 120, -104, 120, 110)
+points = PackedVector2Array(50, 60, 60, 34, 64, 0, 60, -32, 50, -59, 0, 0)
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_7oq44"]
 blend_mode = 1
@@ -37,22 +47,28 @@ material = SubResource("CanvasItemMaterial_rp6ug")
 scale = Vector2(0.1, 0.1)
 texture = ExtResource("2_rp6ug")
 
-[node name="VisionCone" type="PointLight2D" parent="UiContainer" unique_id=655384003]
+[node name="VisionCone" type="PointLight2D" parent="UiContainer" unique_id=1031770395]
 visible = false
 light_mask = 0
 visibility_layer = 4
-position = Vector2(-6, 2)
+material = SubResource("ShaderMaterial_b8t6d")
 color = Color(1, 0, 0, 1)
-energy = 0.3
+energy = 4.0
 shadow_enabled = true
-shadow_color = Color(1, 0, 0, 0)
-texture = ExtResource("3_sppp6")
-texture_scale = 2.0
+shadow_item_cull_mask = 9
+texture = ExtResource("4_7oq44")
+texture_scale = 0.7
 
 [node name="VisionHitbox" type="Area2D" parent="UiContainer" unique_id=350057309]
+collision_layer = 4
+collision_mask = 13
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="UiContainer/VisionHitbox" unique_id=1561100032]
 shape = SubResource("ConvexPolygonShape2D_b8t6d")
+
+[node name="RayCast2D" type="RayCast2D" parent="UiContainer" unique_id=2112504232]
+target_position = Vector2(100, 0)
+collision_mask = 15
 
 [node name="Highlight" type="Sprite2D" parent="." unique_id=889551330]
 visible = false
@@ -63,12 +79,6 @@ texture = ExtResource("3_7oq44")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=853255182]
 shape = SubResource("CircleShape2D_ffog4")
-
-[node name="EditorLight" type="PointLight2D" parent="." unique_id=58665243]
-editor_only = true
-range_item_cull_mask = 3
-shadow_item_cull_mask = 3
-texture = ExtResource("4_rp6ug")
 
 [node name="HighlightArea" type="Area2D" parent="." unique_id=1297627619]
 collision_layer = 0
@@ -82,10 +92,21 @@ path_desired_distance = 1.0
 target_desired_distance = 1.0
 avoidance_enabled = true
 radius = 5.0
-debug_enabled = true
 debug_path_custom_color = Color(1, 0, 0, 1)
 
+[node name="SpottedTimer" type="Timer" parent="." unique_id=229300117]
+wait_time = 3.0
+one_shot = true
+
+[node name="PlayerSpottedTimer" type="Timer" parent="." unique_id=1810074874]
+one_shot = true
+
 [node name="MoveCooldown" type="Timer" parent="." unique_id=574355300]
+wait_time = 2.0
+one_shot = true
+autostart = true
+
+[node name="RotateCooldown" type="Timer" parent="." unique_id=1487235527]
 wait_time = 2.0
 one_shot = true
 autostart = true

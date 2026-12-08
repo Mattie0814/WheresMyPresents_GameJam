@@ -1,7 +1,6 @@
 
 extends Node
 
-
 const loading_screen_scene: PackedScene = preload("uid://ddad3mwoqle13")
 
 var loading_screen: LoadingScreen
@@ -12,6 +11,9 @@ signal transition_started
 signal transition_finished
 
 var current_level: Level = null
+
+func _ready() -> void:
+	loading_started.connect(_on_loading_started)
 
 
 func load_level(level: PackedScene) -> void:
@@ -40,7 +42,9 @@ func load_level(level: PackedScene) -> void:
 	loading_screen.started_loading.connect(_on_loading_started)
 	loading_screen.finished_loading.connect(_on_loading_finished.bind(new_level))
 	loading_screen.transition_finished.connect(_on_transition_finished)
-
+	
+	GameManager.current_level = new_level.level_id
+	
 	loading_started.emit()
 
 
@@ -56,7 +60,7 @@ func _on_loading_finished(new_level: Level) -> void:
 
 	current_level = new_level
 	
-	var root = get_tree().get_first_node_in_group("Root")
+	var root = GameManager.get_root()
 	
 	root.get_map_container().add_child(current_level)
 
@@ -73,7 +77,7 @@ func _on_transition_finished() -> void:
 
 	transition_finished.emit()
 	loading_finished.emit()
-
+	
 	print("LoadingScreenManager: Seamless loading complete")
 
 
@@ -85,5 +89,9 @@ func cancel_load() -> void:
 	if loading_screen:
 		loading_screen.queue_free()
 		loading_screen = null
-
+	
+	GameManager.current_level = &"MAIN_MENU"
+	
+	GameManager.get_root().load_main_menu()
+	
 	print("LoadingScreenManager: Load cancelled")

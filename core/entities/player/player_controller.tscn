@@ -12,6 +12,9 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_ffog4"]
 radius = 9.055386
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_p707x"]
+radius = 169.7557
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_p707x"]
 atlas = ExtResource("6_ahlvq")
 region = Rect2(0, 0, 20, 20)
@@ -491,8 +494,20 @@ shadow_item_cull_mask = 3
 texture = ExtResource("4_oho0v")
 texture_scale = 2.0
 
+[node name="VisionHitbox" type="Area2D" parent="." unique_id=628844889]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="VisionHitbox" unique_id=1485300310]
+shape = SubResource("CircleShape2D_p707x")
+
+[node name="VisionRaycast" type="RayCast2D" parent="." unique_id=595507005]
+target_position = Vector2(100, 0)
+collision_mask = 6
+
 [node name="InteractionDisplay" type="Node2D" parent="." unique_id=312017741]
 unique_name_in_owner = true
+z_index = 2
 position = Vector2(0, -39)
 script = ExtResource("5_ahlvq")
 
@@ -521,6 +536,10 @@ text = "PLACEHOLDER"
 label_settings = SubResource("LabelSettings_ffog4")
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="VisionCheck" type="Timer" parent="." unique_id=1738643149]
+wait_time = 0.15
+autostart = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1098200204]
 libraries/ = SubResource("AnimationLibrary_gw746")

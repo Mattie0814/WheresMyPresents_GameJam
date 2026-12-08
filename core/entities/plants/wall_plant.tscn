@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://ciup8wlfr84lh"]
+
+[ext_resource type="Script" uid="uid://p4klcu4coevq" path="res://core/entities/plants/wall_plant.gd" id="1_u3c4n"]
+[ext_resource type="Texture2D" uid="uid://def4f3j060pkw" path="res://core/entities/plants/test_plant.png" id="2_djdx8"]
+[ext_resource type="Texture2D" uid="uid://beket1h7a1o8u" path="res://assets/test_assets/Point_Light.jpg" id="3_y20us"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_5s67o"]
+light_mode = 2
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ffog4"]
+radius = 84.0
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_edyp8"]
+polygon = PackedVector2Array(12, -30, -12, -30, -30, -12, -30, 12, -12, 30, 12, 30, 30, 12, 30, -12)
+
+[node name="WallPlant" type="Node2D" unique_id=491330867 node_paths=PackedStringArray("detection_area")]
+material = SubResource("CanvasItemMaterial_5s67o")
+script = ExtResource("1_u3c4n")
+detection_area = NodePath("DetectionArea")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=411807107]
+self_modulate = Color(0, 1, 0, 1)
+light_mask = 2
+texture_filter = 1
+use_parent_material = true
+scale = Vector2(2, 2)
+texture = ExtResource("2_djdx8")
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=1430904342]
+collision_layer = 0
+collision_mask = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=63887038]
+shape = SubResource("CircleShape2D_ffog4")
+
+[node name="EditorLight" type="PointLight2D" parent="." unique_id=1333129268]
+editor_only = true
+range_item_cull_mask = 3
+shadow_item_cull_mask = 3
+texture = ExtResource("3_y20us")
+
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="." unique_id=268653065]
+radius = 30.0
+
+[node name="Cooldown" type="Timer" parent="." unique_id=1143638905]
+one_shot = true
+autostart = true
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="." unique_id=514952371]
+occluder = SubResource("OccluderPolygon2D_edyp8")
+occluder_light_mask = 8

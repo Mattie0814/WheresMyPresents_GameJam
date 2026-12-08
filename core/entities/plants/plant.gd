@@ -1,35 +1,42 @@
 extends Node2D
 class_name Plant
 
+@export var detection_area: Area2D = null
+@export_range(0.05, 60.0, 0.05) var cooldown_seconds: float = 1.0
+
+var enemies_found: Array[EnemyElf]
+
+signal checked_surounding
+
 
 func _ready() -> void:
-	$Cooldown.timeout.connect(check_surroundings)
+	var cooldown := get_node_or_null("Cooldown") as Timer
+	if cooldown == null:
+		return
+	
+	cooldown.wait_time = cooldown_seconds
+	cooldown.one_shot = false
+	cooldown.autostart = true
+	if not cooldown.timeout.is_connected(check_surroundings):
+		cooldown.timeout.connect(check_surroundings)
+	cooldown.start()
 
 
 func check_surroundings() -> void:
-	var detection_area = $DetectionArea
-
+	if detection_area == null:
+		return
+	
+	enemies_found.clear()
 	for body in detection_area.get_overlapping_bodies():
-		if body is Enemy and body.highlighted:
+		if body is not EnemyElf or not is_instance_valid(body):
 			continue
-		
-		if !body.has_method("highlight"):
+
+		var ray_query := PhysicsRayQueryParameters2D.create(global_position,body.global_position,detection_area.collision_mask)
+		var collision := get_world_2d().direct_space_state.intersect_ray(ray_query)
+		if collision.is_empty() or collision.get("collider") != body:
 			continue
-		
-		var ray = RayCast2D.new()
-		ray.target_position = to_local(body.global_position)
-		ray.collision_mask = $DetectionArea.collision_mask
-		add_child(ray)
-		
-		ray.force_raycast_update()
-		
-		var collider = ray.get_collider()
-		ray.queue_free()
-		
-		if collider != body:
-			continue
-		
-		if body.has_method("highlight"):
-			body.highlight()
-			print("Found body: ", body.name)
-			return
+
+		enemies_found.append(body)
+
+	if not enemies_found.is_empty():
+		checked_surounding.emit()

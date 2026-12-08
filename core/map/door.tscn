@@ -20,6 +20,9 @@ polygon = PackedVector2Array(-3, -29, 4, -29, 4, 4, -3, 4)
 
 [node name="Door" type="Node2D" unique_id=1457992954]
 script = ExtResource("1_wijbc")
+is_locked = null
+key_id = null
+open_angle = null
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1680381405]
 texture_filter = 1

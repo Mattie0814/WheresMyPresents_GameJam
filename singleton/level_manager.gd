@@ -1,6 +1,7 @@
 extends Node
 
 var level_scenes: Dictionary[StringName, PackedScene] = {
+	&"MAIN_MENU": preload("uid://bygtti40xw53k"),
 	&"LEVEL_TEMP_1": preload("uid://urgcl10kn805"),
 	&"LEVEL_TEMP_2": preload("uid://bawhlbv2hwfee")
 }
@@ -29,3 +30,7 @@ func _on_level_complete(completed: StringName, next: StringName) -> void:
 		return
 
 	LoadingScreenManager.load_level(next_scene)
+	
+	await LoadingScreenManager.transition_started
+	
+	GameManager.game_start.emit()

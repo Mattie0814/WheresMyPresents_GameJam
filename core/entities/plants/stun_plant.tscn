@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://b5aj71ehqkks0"]
+
+[ext_resource type="Script" uid="uid://crwrngrv6gmwn" path="res://core/entities/plants/stun_plant.gd" id="1_g5nnk"]
+[ext_resource type="Texture2D" uid="uid://def4f3j060pkw" path="res://core/entities/plants/test_plant.png" id="2_nc216"]
+[ext_resource type="Texture2D" uid="uid://beket1h7a1o8u" path="res://assets/test_assets/Point_Light.jpg" id="3_vf4r7"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_5s67o"]
+light_mode = 2
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ffog4"]
+radius = 84.0
+
+[node name="StunPlant" type="Node2D" unique_id=491330867 node_paths=PackedStringArray("detection_area")]
+material = SubResource("CanvasItemMaterial_5s67o")
+script = ExtResource("1_g5nnk")
+detection_area = NodePath("DetectionArea")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=411807107]
+self_modulate = Color(0, 0, 1, 1)
+light_mask = 2
+texture_filter = 1
+use_parent_material = true
+texture = ExtResource("2_nc216")
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=1430904342]
+collision_layer = 0
+collision_mask = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=63887038]
+shape = SubResource("CircleShape2D_ffog4")
+
+[node name="EditorLight" type="PointLight2D" parent="." unique_id=1333129268]
+editor_only = true
+range_item_cull_mask = 3
+shadow_item_cull_mask = 3
+texture = ExtResource("3_vf4r7")
+
+[node name="Cooldown" type="Timer" parent="." unique_id=1143638905]
+one_shot = true
+autostart = true

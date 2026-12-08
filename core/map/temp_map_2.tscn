@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://dodcc85ilx3x4" path="res://core/map/transition_zone.tscn" id="7_0qlw2"]
 [ext_resource type="PackedScene" uid="uid://7p44q5wgw8de" path="res://core/map/item_pickup.tscn" id="7_lti4d"]
 [ext_resource type="Texture2D" uid="uid://bvpe5bpblw2lx" path="res://core/entities/keycard.png" id="8_g6voj"]
+[ext_resource type="PackedScene" uid="uid://f1ggeqk0tix7" path="res://core/entities/player/player_controller.tscn" id="10_3ic8q"]
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_aw17e"]
 polygon = PackedVector2Array(-4, 8, 4, 8, 4, -8, -4, -8)
@@ -224,6 +225,9 @@ key_id = &"TempKeycard2"
 navigation_polygon = SubResource("NavigationPolygon_lti4d")
 
 [node name="Entities" type="Node" parent="." unique_id=1457853864]
+
+[node name="Player" parent="Entities" unique_id=506498145 instance=ExtResource("10_3ic8q")]
+position = Vector2(-108, 353)
 
 [node name="Pot" parent="Entities" unique_id=1759762143 instance=ExtResource("4_0qlw2")]
 position = Vector2(584, 488)

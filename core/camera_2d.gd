@@ -13,11 +13,14 @@ var camera_anchor = Vector2.ZERO
 @export var lean_speed: float = 8
 
 
-func _process(_delta):
-	if is_instance_valid(player):
-		CameraLean()
+func _ready() -> void:
+	_connect_signals()
 
-func CameraLean():
+func _process(_delta):
+	if is_instance_valid(player) and follow_player:
+		_CameraLean()
+
+func _CameraLean():
 	camera_anchor = player.global_position
 	
 	var target_position = camera_anchor
@@ -31,9 +34,21 @@ func CameraLean():
 	global_position = global_position.lerp(target_position + lean_cam_offset, lean_speed * get_process_delta_time())
 
 
-func reset_camera_position(new_position: Vector2):
-	position_smoothing_enabled = false
-	global_position = new_position
-	camera_anchor = new_position
-	await get_tree().process_frame
-	position_smoothing_enabled = true
+func _connect_signals() -> void:
+	if !GameManager.game_start.is_connected(_on_game_start):
+		GameManager.game_start.connect(_on_game_start)
+	
+	if !GameManager.game_over.is_connected(_on_game_over):
+		GameManager.game_over.connect(_on_game_over)
+
+
+func _on_game_start() -> void:
+	player = GameManager.get_player()
+	
+	follow_player = true
+	enabled = true
+
+
+func _on_game_over() -> void:
+	follow_player = false
+	enabled = false

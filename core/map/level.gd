@@ -1,25 +1,20 @@
 extends Node2D
 class_name Level
 
-@onready var player = get_tree().get_first_node_in_group("Player")
-
 @export var level_id: StringName = &""
 @export var next_level_id: StringName = &""
 @export var spawn: Marker2D = null
 @export var exit: TransitionZone = null
 
+var player: PlayerController = null
+
 
 func _ready() -> void:
-	if exit == null:
-		return
-	
-	if !exit.exit_reached.is_connected(_on_exit_reached):
-		exit.exit_reached.connect(_on_exit_reached)
-	
-	if player == null:
-		return
-	
-	player.global_position = get_spawn()
+	_connect_signals()
+
+	player = GameManager.get_player()
+	if is_instance_valid(player) and spawn != null:
+		player.global_position = get_spawn()
 
 
 func get_spawn() -> Vector2:
@@ -28,6 +23,18 @@ func get_spawn() -> Vector2:
 		return Vector2(-1, -1)
 	
 	return spawn.global_position
+
+
+func _connect_signals() -> void:
+	if !GameManager.game_start.is_connected(_on_game_start):
+		GameManager.game_start.connect(_on_game_start)
+	
+	if !exit.exit_reached.is_connected(_on_exit_reached):
+		exit.exit_reached.connect(_on_exit_reached)
+
+
+func _on_game_start() -> void:
+	player = GameManager.get_player()
 
 
 func _on_exit_reached() -> void:

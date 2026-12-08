@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://dodcc85ilx3x4" path="res://core/map/transition_zone.tscn" id="7_c8tjf"]
 [ext_resource type="PackedScene" uid="uid://7p44q5wgw8de" path="res://core/map/item_pickup.tscn" id="7_tv8hm"]
 [ext_resource type="Texture2D" uid="uid://bvpe5bpblw2lx" path="res://core/entities/keycard.png" id="8_rxi4i"]
+[ext_resource type="PackedScene" uid="uid://f1ggeqk0tix7" path="res://core/entities/player/player_controller.tscn" id="9_pf1t1"]
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_aw17e"]
 polygon = PackedVector2Array(-4, 8, 4, 8, 4, -8, -4, -8)
@@ -172,9 +173,27 @@ agent_radius = 8.0
 
 [sub_resource type="Curve2D" id="Curve2D_rxi4i"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 188, 117, 0, 0, 0, 0, 145, 119, 0, 0, 0, 0, 145, 183, 0, 0, 0, 0, 188, 168, 0, 0, 0, 0, 225, 168, 0, 0, 0, 0, 188, 168, 0, 0, 0, 0, 188, 117)
+"points": PackedVector2Array(0, 0, 0, 0, 142, 181, 0, 0, 0, 0, 143, 130, 0, 0, 0, 0, 186, 118, 0, 0, 0, 0, 206, 170)
 }
-point_count = 7
+point_count = 4
+
+[sub_resource type="Curve2D" id="Curve2D_pf1t1"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 307, 111, 0, 0, 0, 0, 308.02173, 71.35715, 0, 0, 0, 0, 273.28262, 70.28572)
+}
+point_count = 3
+
+[sub_resource type="Curve2D" id="Curve2D_epl0d"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 366, 188, 0, 0, 0, 0, 287, 186, 0, 0, 0, 0, 288, 126, 0, 0, 0, 0, 368, 127)
+}
+point_count = 4
+
+[sub_resource type="Curve2D" id="Curve2D_oy1rc"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 445, 66, 0, 0, 0, 0, 355, 122, 0, 0, 0, 0, 354, 66, 0, 0, 0, 0, 442, 121)
+}
+point_count = 4
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tv8hm"]
 size = Vector2(25, 47)
@@ -226,6 +245,9 @@ navigation_polygon = SubResource("NavigationPolygon_b8t6d")
 
 [node name="Entities" type="Node" parent="." unique_id=973789523]
 
+[node name="Player" parent="Entities" unique_id=506498145 instance=ExtResource("9_pf1t1")]
+position = Vector2(27, 70)
+
 [node name="Pot" parent="Entities" unique_id=1759762143 instance=ExtResource("1_m3c71")]
 position = Vector2(118, 8)
 
@@ -260,20 +282,34 @@ patrol_path = NodePath("../Path2D")
 [node name="Path2D" type="Path2D" parent="Entities" unique_id=1967334679]
 curve = SubResource("Curve2D_rxi4i")
 
-[node name="Elf2" parent="Entities" unique_id=25997533 instance=ExtResource("6_gxm5v")]
-position = Vector2(345, 99)
+[node name="Elf2" parent="Entities" unique_id=25997533 node_paths=PackedStringArray("patrol_path") instance=ExtResource("6_gxm5v")]
+position = Vector2(304, 76)
+patrol_path = NodePath("../Path2D2")
+random_rotate = true
 
-[node name="Elf3" parent="Entities" unique_id=677782695 instance=ExtResource("6_gxm5v")]
-position = Vector2(348, 71)
+[node name="Path2D2" type="Path2D" parent="Entities" unique_id=1569545435]
+position = Vector2(7.5319214, 4.3999977)
+scale = Vector2(0.9787234, 0.93333334)
+curve = SubResource("Curve2D_pf1t1")
 
-[node name="Elf4" parent="Entities" unique_id=312308810 instance=ExtResource("6_gxm5v")]
+[node name="Elf3" parent="Entities" unique_id=677782695 node_paths=PackedStringArray("patrol_path") instance=ExtResource("6_gxm5v")]
+position = Vector2(353, 185)
+patrol_path = NodePath("../Path2D3")
+random_rotate = true
+
+[node name="Path2D3" type="Path2D" parent="Entities" unique_id=40100430]
+curve = SubResource("Curve2D_epl0d")
+
+[node name="Elf4" parent="Entities" unique_id=312308810 node_paths=PackedStringArray("patrol_path") instance=ExtResource("6_gxm5v")]
 position = Vector2(385, 64)
+patrol_path = NodePath("../Path2D4")
+random_rotate = true
+
+[node name="Path2D4" type="Path2D" parent="Entities" unique_id=1436639385]
+curve = SubResource("Curve2D_oy1rc")
 
 [node name="Elf5" parent="Entities" unique_id=1793377791 instance=ExtResource("6_gxm5v")]
 position = Vector2(408, 152)
-
-[node name="Elf6" parent="Entities" unique_id=1343191362 instance=ExtResource("6_gxm5v")]
-position = Vector2(404, 96)
 
 [node name="ItemPickup" parent="Entities" unique_id=1045230176 instance=ExtResource("7_tv8hm")]
 position = Vector2(449, 178)

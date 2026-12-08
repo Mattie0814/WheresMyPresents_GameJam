@@ -21,7 +21,7 @@ func _process(_delta: float) -> void:
 
 
 func play_transition() -> void:
-	set_process(false)  # Stop loading checks
+	set_process(false)
 	animation_player.play("transition")
 
 
