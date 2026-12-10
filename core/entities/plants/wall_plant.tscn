@@ -17,6 +17,7 @@ polygon = PackedVector2Array(12, -30, -12, -30, -30, -12, -30, 12, -12, 30, 12, 
 material = SubResource("CanvasItemMaterial_5s67o")
 script = ExtResource("1_u3c4n")
 detection_area = NodePath("DetectionArea")
+cooldown_seconds = 0.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=411807107]
 self_modulate = Color(0, 1, 0, 1)
@@ -41,10 +42,6 @@ texture = ExtResource("3_y20us")
 
 [node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="." unique_id=268653065]
 radius = 30.0
-
-[node name="Cooldown" type="Timer" parent="." unique_id=1143638905]
-one_shot = true
-autostart = true
 
 [node name="LightOccluder2D" type="LightOccluder2D" parent="." unique_id=514952371]
 occluder = SubResource("OccluderPolygon2D_edyp8")

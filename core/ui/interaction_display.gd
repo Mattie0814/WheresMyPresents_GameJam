@@ -5,6 +5,7 @@ const INTERACT_ACTIONS: PackedStringArray = [
 	"interact_second",
 	"interact_third",
 ]
+
 const RING_MAX_FRAME: int = 49
 
 @onready var intr_display: CanvasItem = %InteractionDisplay

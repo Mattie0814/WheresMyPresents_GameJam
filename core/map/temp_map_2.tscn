@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://7p44q5wgw8de" path="res://core/map/item_pickup.tscn" id="7_lti4d"]
 [ext_resource type="Texture2D" uid="uid://bvpe5bpblw2lx" path="res://core/entities/keycard.png" id="8_g6voj"]
 [ext_resource type="PackedScene" uid="uid://f1ggeqk0tix7" path="res://core/entities/player/player_controller.tscn" id="10_3ic8q"]
+[ext_resource type="PackedScene" uid="uid://cnf6ojthdjab5" path="res://core/entities/monkey.tscn" id="10_s36k4"]
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_aw17e"]
 polygon = PackedVector2Array(-4, 8, 4, 8, 4, -8, -4, -8)
@@ -245,7 +246,7 @@ position = Vector2(328, 569)
 position = Vector2(489, 392)
 
 [node name="BoxPot" parent="Entities" unique_id=1858825089 instance=ExtResource("5_owybf")]
-position = Vector2(407, 343)
+position = Vector2(404, 332)
 
 [node name="BoxPot2" parent="Entities" unique_id=244190083 instance=ExtResource("5_owybf")]
 position = Vector2(420, 425)
@@ -266,12 +267,18 @@ position = Vector2(408, 472)
 position = Vector2(328, 518)
 
 [node name="Elf5" parent="Entities" unique_id=1387569150 instance=ExtResource("6_lti4d")]
-position = Vector2(498, 501)
+position = Vector2(547, 453)
 
 [node name="ItemPickup" parent="Entities" unique_id=1045230176 instance=ExtResource("7_lti4d")]
 position = Vector2(391, 582)
 item_id = &"TempKeycard2"
 item_texture = ExtResource("8_g6voj")
+
+[node name="monkey" parent="Entities" unique_id=1587367230 instance=ExtResource("10_s36k4")]
+position = Vector2(375, 391)
+
+[node name="monkey2" parent="Entities" unique_id=1765755593 instance=ExtResource("10_s36k4")]
+position = Vector2(516, 496)
 
 [node name="Start" type="Marker2D" parent="." unique_id=1031892801]
 position = Vector2(283, 340)

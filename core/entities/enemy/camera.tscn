@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://crn2bi7e7ffgr"]
+
+[ext_resource type="Texture2D" uid="uid://b4mkmk1dv4pdx" path="res://icon.svg" id="1_cu57b"]
+[ext_resource type="Script" uid="uid://bh8f7dfw5s04c" path="res://core/entities/enemy/camera.gd" id="1_n47i4"]
+[ext_resource type="Shader" uid="uid://bxuchnfqac6sr" path="res://core/entities/enemy/vision_outline.gdshader" id="2_n47i4"]
+[ext_resource type="Texture2D" uid="uid://bhi0qbfxxby4g" path="res://assets/test_assets/Cone_Light.png" id="3_wiuu2"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ccloa"]
+light_mode = 2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_q5f3t"]
+shader = ExtResource("2_n47i4")
+shader_parameter/cone_angle = 100.0000047025
+shader_parameter/aim_degrees = 0.0
+shader_parameter/radius = 0.39800001727506
+shader_parameter/outline_width = 0.008
+shader_parameter/softness = 0.003
+shader_parameter/outline_color = Color(1, 0, 0, 0.7137255)
+shader_parameter/fill_color = Color(1, 0, 0, 0.4509804)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_jiwdp"]
+points = PackedVector2Array(50, 60, 60, 34, 64, 0, 60, -32, 50, -59, 0, 0)
+
+[node name="Camera" type="Node2D" unique_id=1854015129]
+script = ExtResource("1_n47i4")
+turn_speed = 1.0
+
+[node name="UiContainer" type="Node2D" parent="." unique_id=1691080523]
+
+[node name="Sprite2D" type="Sprite2D" parent="UiContainer" unique_id=1777034227]
+modulate = Color(0.8235294, 0.67058825, 0.30588236, 1)
+light_mask = 2
+visibility_layer = 2
+material = SubResource("CanvasItemMaterial_ccloa")
+use_parent_material = true
+scale = Vector2(0.1, 0.0421875)
+texture = ExtResource("1_cu57b")
+
+[node name="VisionCone" type="PointLight2D" parent="UiContainer" unique_id=847508389]
+light_mask = 0
+visibility_layer = 4
+material = SubResource("ShaderMaterial_q5f3t")
+color = Color(1, 0, 0, 1)
+energy = 4.0
+shadow_enabled = true
+shadow_item_cull_mask = 9
+texture = ExtResource("3_wiuu2")
+texture_scale = 0.7
+
+[node name="VisionHitbox" type="Area2D" parent="UiContainer" unique_id=697932819]
+collision_layer = 4
+collision_mask = 13
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UiContainer/VisionHitbox" unique_id=1032976994]
+shape = SubResource("ConvexPolygonShape2D_jiwdp")
+
+[node name="RayCast2D" type="RayCast2D" parent="UiContainer" unique_id=1793843935]
+target_position = Vector2(100, 0)
+collision_mask = 15
+
+[node name="PlayerSpottedTimer" type="Timer" parent="." unique_id=98186344]
+one_shot = true
+
+[node name="RotateCooldown" type="Timer" parent="." unique_id=735085810]
+one_shot = true
+autostart = true

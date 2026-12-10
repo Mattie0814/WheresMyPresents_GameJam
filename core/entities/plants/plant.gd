@@ -2,7 +2,7 @@ extends Node2D
 class_name Plant
 
 @export var detection_area: Area2D = null
-@export_range(0.05, 60.0, 0.05) var cooldown_seconds: float = 1.0
+@export_range(0, 2.0, 0.05) var cooldown_seconds: float = 1.0
 
 var enemies_found: Array[EnemyElf]
 
@@ -15,7 +15,7 @@ func _ready() -> void:
 		return
 	
 	cooldown.wait_time = cooldown_seconds
-	cooldown.one_shot = false
+	cooldown.one_shot = cooldown.wait_time > 0
 	cooldown.autostart = true
 	if not cooldown.timeout.is_connected(check_surroundings):
 		cooldown.timeout.connect(check_surroundings)

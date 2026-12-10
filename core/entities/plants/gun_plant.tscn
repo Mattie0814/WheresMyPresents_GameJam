@@ -14,6 +14,7 @@ radius = 84.0
 material = SubResource("CanvasItemMaterial_5s67o")
 script = ExtResource("1_rtle7")
 detection_area = NodePath("DetectionArea")
+cooldown_seconds = 0.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=411807107]
 self_modulate = Color(1, 1, 0, 1)
@@ -34,7 +35,3 @@ editor_only = true
 range_item_cull_mask = 3
 shadow_item_cull_mask = 3
 texture = ExtResource("3_it1a5")
-
-[node name="Cooldown" type="Timer" parent="." unique_id=1143638905]
-one_shot = true
-autostart = true

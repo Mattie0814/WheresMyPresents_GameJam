@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://7p44q5wgw8de" path="res://core/map/item_pickup.tscn" id="7_tv8hm"]
 [ext_resource type="Texture2D" uid="uid://bvpe5bpblw2lx" path="res://core/entities/keycard.png" id="8_rxi4i"]
 [ext_resource type="PackedScene" uid="uid://f1ggeqk0tix7" path="res://core/entities/player/player_controller.tscn" id="9_pf1t1"]
+[ext_resource type="PackedScene" uid="uid://crn2bi7e7ffgr" path="res://core/entities/enemy/camera.tscn" id="10_pf1t1"]
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_aw17e"]
 polygon = PackedVector2Array(-4, 8, 4, 8, 4, -8, -4, -8)
@@ -315,6 +316,25 @@ position = Vector2(408, 152)
 position = Vector2(449, 178)
 item_id = &"TempKeycard1"
 item_texture = ExtResource("8_rxi4i")
+
+[node name="Camera" parent="Entities" unique_id=1854015129 node_paths=PackedStringArray("look_positions") instance=ExtResource("10_pf1t1")]
+position = Vector2(230, 2)
+rotation = 1.5707964
+turn_speed = 2.0
+rotation_cooldown = 4.0
+look_positions = [NodePath("../Marker2D"), NodePath("../Marker2D2"), NodePath("../Marker2D3"), NodePath("../Marker2D2")]
+
+[node name="Marker2D" type="Marker2D" parent="Entities" unique_id=966513397]
+position = Vector2(244, 2)
+rotation = 1.5707964
+
+[node name="Marker2D2" type="Marker2D" parent="Entities" unique_id=506654711]
+position = Vector2(230, 15)
+rotation = 1.5707964
+
+[node name="Marker2D3" type="Marker2D" parent="Entities" unique_id=191404212]
+position = Vector2(216, 2)
+rotation = 1.5707964
 
 [node name="Start" type="Marker2D" parent="." unique_id=1377494202]
 visible = false

@@ -1,8 +1,6 @@
 extends CharacterBody2D
 class_name EnemyElf
 
-signal spotted
-
 @onready var navigation_agent: NavigationAgent2D = $NavigationAgent2D
 @onready var ui_container: Node2D = $UiContainer
 @onready var vision_hitbox: Area2D = $UiContainer/VisionHitbox
@@ -28,7 +26,7 @@ signal spotted
 @export_category("Toggles")
 @export var random_rotate: bool = false
 
-var player: Node2D = null
+var player: PlayerController = null
 var patrol_index: int = 0
 
 var is_highlighted: bool = false
@@ -38,6 +36,8 @@ var is_distracted: bool = false
 var base_look_angle: float = 0.0
 var target_look_angle: float = 0.0
 var sweep_direction: float = 1.0
+
+signal spotted
 
 
 func _ready() -> void:
@@ -105,7 +105,7 @@ func stun() -> void:
 	get_tree().create_timer(stun_duration).timeout.connect(_end_stun)
 
 
-func distract(plant: NoisePlant) -> void:
+func distract(plant: Node2D) -> void:
 	if is_stunned or not is_instance_valid(plant):
 		return
 
@@ -117,6 +117,7 @@ func distract(plant: NoisePlant) -> void:
 func _end_stun() -> void:
 	if not is_stunned:
 		return
+	
 	is_stunned = false
 	vision_hitbox.monitoring = true
 
@@ -124,9 +125,12 @@ func _end_stun() -> void:
 func _end_distraction() -> void:
 	if not is_distracted:
 		return
+	
 	is_distracted = false
+	
 	if _has_valid_patrol_path():
 		navigation_agent.target_position = _get_next_patrol_position()
+	
 	elif rotate_cooldown:
 		rotate_cooldown.start()
 
@@ -175,6 +179,7 @@ func _get_next_patrol_position() -> Vector2:
 	var curve := patrol_path.curve
 	var next_position := patrol_path.to_global(curve.get_point_position(patrol_index))
 	patrol_index = (patrol_index + 1) % curve.point_count
+	
 	return next_position
 
 
@@ -199,7 +204,6 @@ func _pick_next_look_angle() -> void:
 
 func _propagate_highlight() -> void:
 	for body in highlight_area.get_overlapping_bodies():
-		
 		if body == self:
 			continue
 		
@@ -259,6 +263,7 @@ func _on_navigation_finished() -> void:
 	if is_distracted:
 		_end_distraction()
 		return
+	
 	move_cooldown.start()
 
 

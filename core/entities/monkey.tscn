@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://cnf6ojthdjab5"]
+
+[ext_resource type="Script" uid="uid://yvqba7dwhp6j" path="res://core/entities/enemy/monkey.gd" id="1_bhofs"]
+[ext_resource type="Texture2D" uid="uid://3jyctrvf850f" path="res://core/entities/enemy/monke.jpg" id="2_bhofs"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_8mpvn"]
+light_mode = 2
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_b8t6d"]
+radius = 31.780497
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bhofs"]
+radius = 84.0
+
+[node name="monkey" type="Node2D" unique_id=1587367230]
+script = ExtResource("1_bhofs")
+
+[node name="UiContainer" type="Node2D" parent="." unique_id=650765467]
+
+[node name="Sprite2D" type="Sprite2D" parent="UiContainer" unique_id=1565426112]
+modulate = Color(0.8235294, 0.67058825, 0.30588236, 1)
+light_mask = 2
+visibility_layer = 2
+material = SubResource("CanvasItemMaterial_8mpvn")
+use_parent_material = true
+scale = Vector2(0.02, 0.02)
+texture = ExtResource("2_bhofs")
+
+[node name="VisionHitbox" type="Area2D" parent="UiContainer" unique_id=872834076]
+collision_layer = 4
+collision_mask = 13
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UiContainer/VisionHitbox" unique_id=1263878196]
+shape = SubResource("CircleShape2D_b8t6d")
+
+[node name="RayCast2D" type="RayCast2D" parent="UiContainer" unique_id=1575911429]
+target_position = Vector2(100, 0)
+collision_mask = 15
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=1125267803]
+collision_layer = 0
+collision_mask = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=1754700786]
+shape = SubResource("CircleShape2D_bhofs")
+
+[node name="PlayerSpottedTimer" type="Timer" parent="." unique_id=729584954]
+one_shot = true
