@@ -312,7 +312,7 @@ curve = SubResource("Curve2D_oy1rc")
 [node name="Elf5" parent="Entities" unique_id=1793377791 instance=ExtResource("6_gxm5v")]
 position = Vector2(408, 152)
 
-[node name="ItemPickup" parent="Entities" unique_id=1045230176 instance=ExtResource("7_tv8hm")]
+[node name="ItemPickup" parent="Entities" unique_id=1045230176 groups=["Keycard"] instance=ExtResource("7_tv8hm")]
 position = Vector2(449, 178)
 item_id = &"TempKeycard1"
 item_texture = ExtResource("8_rxi4i")

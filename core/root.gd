@@ -22,23 +22,11 @@ func get_map_container() -> Node:
 	return map_container
 
 
-func _play_game() -> void:
-	LevelManager.level_complete.emit(level_id, next_level_id)
-
-
-func _quit_game() -> void:
-	get_tree().quit()
-
-
 func _connect_signals() -> void:
-	$MainMenu/Panel/VBoxContainer/PlayButton.pressed.connect(_play_game)
-	$MainMenu/Panel/VBoxContainer/QuitButton.pressed.connect(_quit_game)
-	
 	if !GameManager.game_start.is_connected(_on_game_start):
 		GameManager.game_start.connect(_on_game_start)
 
 
 func _on_game_start() -> void:
-	if main_menu.visible == true:
-		main_menu.hide()
+	main_menu.hide()
 	hud.show()

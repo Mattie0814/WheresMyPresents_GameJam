@@ -1,0 +1,571 @@
+[gd_scene format=3 uid="uid://drmqkc03xnuvu"]
+
+[ext_resource type="Script" uid="uid://b3yaksm2xbga6" path="res://UI/main_menu.gd" id="1_kybp0"]
+[ext_resource type="Texture2D" uid="uid://cl2xnkvjlflgm" path="res://assets/UI Asset/background.jpg" id="2_owi87"]
+[ext_resource type="Script" uid="uid://bjfo0nvigjmdu" path="res://core/ui/button_effect.gd" id="3_button_effect"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o1sar"]
+bg_color = Color(0, 0, 0, 0.46666667)
+
+[sub_resource type="Animation" id="Animation_5b7ti"]
+resource_name = "RESET"
+length = 0.00999999999999999
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Exit:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(2544, -0.005, 0, 0.005, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Exit:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(483, -0.005, 0, 0.005, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Settings:position:x")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-324, -0.005, 0, 0.005, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Settings:position:y")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(4, -0.005, 0, 0.005, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/4/type = "bezier"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Main/Buttons/Start:position:x")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/5/type = "bezier"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Main/Buttons/Settings:position:x")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/6/type = "bezier"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Main/Buttons/Exit:position:x")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_dvdtt"]
+resource_name = "Start"
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Main/Buttons/Start:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(2, 0),
+"points": PackedFloat32Array(-550, 0, 0, 0.083333336, 0, 0, -0.39105466, 195.5, 0.25, 0),
+"times": PackedFloat32Array(0, 0.5)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Main/Buttons/Settings:position:x")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(2, 0),
+"points": PackedFloat32Array(-550, 0, 0, 0.083333336, 0, 0, -0.3577213, 198.5, 0.25, 0),
+"times": PackedFloat32Array(0.2, 0.7)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Main/Buttons/Exit:position:x")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(2, 0),
+"points": PackedFloat32Array(-550, 0, 0, 0.10000001, 0, 0, -0.35772133, 198.5, 0.25, 0),
+"times": PackedFloat32Array(0.4, 1)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_i5qic"]
+_data = {
+&"RESET": SubResource("Animation_5b7ti"),
+&"Start": SubResource("Animation_dvdtt")
+}
+
+[node name="Control" type="Control" unique_id=226874484]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_kybp0")
+
+[node name="Background" type="Control" parent="." unique_id=191366860]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Backgorund" type="TextureRect" parent="Background" unique_id=3929767]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -811.0
+offset_top = -252.0
+offset_right = 128.0
+offset_bottom = 112.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_owi87")
+
+[node name="Panel" type="Panel" parent="Background" unique_id=1206747776]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_o1sar")
+
+[node name="Main" type="Control" parent="." unique_id=670873179]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Logo" type="Label" parent="Main" unique_id=1895635332]
+layout_mode = 0
+offset_left = 81.0
+offset_top = 101.0
+offset_right = 629.0
+offset_bottom = 352.0
+theme_override_font_sizes/font_size = 90
+text = "Where's my Present?!"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Buttons" type="VBoxContainer" parent="Main" unique_id=113106350]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -613.3239
+offset_top = 25.553467
+offset_right = -214.82391
+offset_bottom = 340.55347
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Start" type="Button" parent="Main/Buttons" unique_id=1953889009]
+layout_mode = 2
+theme_override_font_sizes/font_size = 45
+text = "Start"
+
+[node name="ButtonEffect" type="Node" parent="Main/Buttons/Start" unique_id=1391386119]
+script = ExtResource("3_button_effect")
+scale_offset = Vector2(1.1, 1.1)
+rotation_offset = 1.0
+anim_duration = 0.2
+
+[node name="MarginContainer" type="MarginContainer" parent="Main/Buttons" unique_id=1283739529]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="Settings" type="Button" parent="Main/Buttons" unique_id=402560703]
+layout_mode = 2
+theme_override_font_sizes/font_size = 45
+text = "Settings"
+
+[node name="ButtonEffect" type="Node" parent="Main/Buttons/Settings" unique_id=164675376]
+script = ExtResource("3_button_effect")
+scale_offset = Vector2(1.1, 1.1)
+rotation_offset = 1.0
+anim_duration = 0.2
+
+[node name="MarginContainer2" type="MarginContainer" parent="Main/Buttons" unique_id=1803138463]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="Exit" type="Button" parent="Main/Buttons" unique_id=666410133]
+layout_mode = 2
+theme_override_font_sizes/font_size = 45
+text = "Exit Game"
+
+[node name="ButtonEffect" type="Node" parent="Main/Buttons/Exit" unique_id=1476391807]
+script = ExtResource("3_button_effect")
+scale_offset = Vector2(1.1, 1.1)
+rotation_offset = 1.0
+anim_duration = 0.2
+
+[node name="Settings" type="Control" parent="." unique_id=795407495]
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -1044.0
+offset_top = 4.0
+offset_right = -1044.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Settings" unique_id=1204423032]
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -253.0
+offset_top = 176.0
+offset_right = 273.0
+offset_bottom = -242.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Logo" type="Label" parent="Settings/VBoxContainer" unique_id=1001879902]
+layout_mode = 2
+size_flags_vertical = 2
+theme_override_font_sizes/font_size = 90
+text = "Settings"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Settings/VBoxContainer" unique_id=395072433]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+
+[node name="Buttons" type="VBoxContainer" parent="Settings/VBoxContainer" unique_id=1608924113]
+layout_mode = 2
+size_flags_vertical = 2
+alignment = 1
+
+[node name="Master" type="HBoxContainer" parent="Settings/VBoxContainer/Buttons" unique_id=1175264897]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Settings/VBoxContainer/Buttons/Master" unique_id=1390387800]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 35
+text = "Master"
+horizontal_alignment = 2
+
+[node name="HSlider" type="HSlider" parent="Settings/VBoxContainer/Buttons/Master" unique_id=430114207]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+tick_count = 5
+ticks_on_borders = true
+
+[node name="MarginContainer" type="MarginContainer" parent="Settings/VBoxContainer/Buttons" unique_id=762310357]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="Music" type="HBoxContainer" parent="Settings/VBoxContainer/Buttons" unique_id=1595902938]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Settings/VBoxContainer/Buttons/Music" unique_id=237769650]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 35
+text = "Music"
+horizontal_alignment = 2
+
+[node name="HSlider" type="HSlider" parent="Settings/VBoxContainer/Buttons/Music" unique_id=393653028]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+tick_count = 5
+ticks_on_borders = true
+
+[node name="MarginContainer2" type="MarginContainer" parent="Settings/VBoxContainer/Buttons" unique_id=697414934]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="SFX" type="HBoxContainer" parent="Settings/VBoxContainer/Buttons" unique_id=1533907612]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Settings/VBoxContainer/Buttons/SFX" unique_id=1499928733]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 35
+text = "Sound Effects"
+horizontal_alignment = 2
+
+[node name="HSlider" type="HSlider" parent="Settings/VBoxContainer/Buttons/SFX" unique_id=1133391740]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+tick_count = 5
+ticks_on_borders = true
+
+[node name="MarginContainer3" type="MarginContainer" parent="Settings/VBoxContainer/Buttons" unique_id=1928951535]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+
+[node name="Settings" type="Button" parent="Settings/VBoxContainer/Buttons" unique_id=103419962]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 35
+text = "Video Settings"
+
+[node name="MarginContainer4" type="MarginContainer" parent="Settings/VBoxContainer/Buttons" unique_id=794592630]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="Return" type="Button" parent="Settings/VBoxContainer/Buttons" unique_id=411358298]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 35
+text = "Return to Main Menu"
+
+[node name="ButtonEffect" type="Node" parent="Settings/VBoxContainer/Buttons/Return" unique_id=269328135]
+script = ExtResource("3_button_effect")
+scale_offset = Vector2(1.1, 1.1)
+rotation_offset = 1.0
+anim_duration = 0.2
+
+[node name="Settings" type="Control" parent="Settings" unique_id=786847646]
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Settings/Settings" unique_id=913751226]
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -253.0
+offset_top = 176.0
+offset_right = 273.0
+offset_bottom = -242.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Logo" type="Label" parent="Settings/Settings/VBoxContainer" unique_id=710622195]
+layout_mode = 2
+size_flags_vertical = 2
+theme_override_font_sizes/font_size = 70
+text = "Video Settings"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="Settings/Settings/VBoxContainer" unique_id=1166696203]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+
+[node name="Buttons" type="VBoxContainer" parent="Settings/Settings/VBoxContainer" unique_id=1954131924]
+layout_mode = 2
+size_flags_vertical = 2
+alignment = 1
+
+[node name="Fullscreen" type="CheckButton" parent="Settings/Settings/VBoxContainer/Buttons" unique_id=344287446]
+layout_mode = 2
+theme_override_font_sizes/font_size = 35
+text = "Fullscreen"
+
+[node name="MarginContainer" type="MarginContainer" parent="Settings/Settings/VBoxContainer/Buttons" unique_id=282709328]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="VSync" type="CheckButton" parent="Settings/Settings/VBoxContainer/Buttons" unique_id=1146589777]
+layout_mode = 2
+theme_override_font_sizes/font_size = 35
+text = "VSync"
+
+[node name="FrameRate" type="Label" parent="Settings/Settings/VBoxContainer/Buttons" unique_id=1137862435]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 35
+text = "Frame Rate"
+horizontal_alignment = 1
+
+[node name="FrameRateOptions" type="HBoxContainer" parent="Settings/Settings/VBoxContainer/Buttons" unique_id=2052899150]
+layout_mode = 2
+alignment = 1
+
+[node name="FPS30" type="CheckBox" parent="Settings/Settings/VBoxContainer/Buttons/FrameRateOptions" unique_id=320416653]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "30"
+
+[node name="FPS60" type="CheckBox" parent="Settings/Settings/VBoxContainer/Buttons/FrameRateOptions" unique_id=1305489134]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "60"
+
+[node name="FPS120" type="CheckBox" parent="Settings/Settings/VBoxContainer/Buttons/FrameRateOptions" unique_id=35988950]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "120"
+
+[node name="MarginContainer4" type="MarginContainer" parent="Settings/Settings/VBoxContainer/Buttons" unique_id=205158819]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+
+[node name="Return" type="Button" parent="Settings/Settings/VBoxContainer/Buttons" unique_id=1681476917]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 40
+text = "Return to Settings"
+
+[node name="ButtonEffect" type="Node" parent="Settings/Settings/VBoxContainer/Buttons/Return" unique_id=1204542213]
+script = ExtResource("3_button_effect")
+scale_offset = Vector2(1.1, 1.1)
+rotation_offset = 1.0
+anim_duration = 0.2
+
+[node name="Exit" type="Control" parent="." unique_id=1238362336]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 1824.0
+offset_top = 83.0
+offset_right = 1824.0
+offset_bottom = 83.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="Exit" unique_id=1563684598]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -231.0
+offset_top = -164.0
+offset_right = 231.0
+offset_bottom = 164.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Libel" type="Label" parent="Exit/Panel" unique_id=1485498295]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -70.0
+offset_top = 15.0
+offset_right = 71.0
+offset_bottom = 50.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 25
+text = "Quit Game?"
+
+[node name="dialog" type="Label" parent="Exit/Panel" unique_id=432260585]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -137.0
+offset_top = 92.0
+offset_right = 139.0
+offset_bottom = 165.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 20
+text = "Your About to Exit the Game, Are you Sure?"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Exit/Panel" unique_id=150395949]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -164.0
+offset_top = 41.0
+offset_right = 168.0
+offset_bottom = 92.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Yes" type="Button" parent="Exit/Panel/HBoxContainer" unique_id=1357672780]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Yes"
+
+[node name="ButtonEffect" type="Node" parent="Exit/Panel/HBoxContainer/Yes" unique_id=1645019415]
+script = ExtResource("3_button_effect")
+scale_offset = Vector2(1.1, 1.1)
+rotation_offset = 1.0
+anim_duration = 0.2
+
+[node name="No" type="Button" parent="Exit/Panel/HBoxContainer" unique_id=43481870]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "No"
+
+[node name="ButtonEffect" type="Node" parent="Exit/Panel/HBoxContainer/No" unique_id=623682986]
+script = ExtResource("3_button_effect")
+scale_offset = Vector2(1.1, 1.1)
+rotation_offset = 1.0
+anim_duration = 0.2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1580260918]
+libraries/ = SubResource("AnimationLibrary_i5qic")

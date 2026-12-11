@@ -269,7 +269,7 @@ position = Vector2(328, 518)
 [node name="Elf5" parent="Entities" unique_id=1387569150 instance=ExtResource("6_lti4d")]
 position = Vector2(547, 453)
 
-[node name="ItemPickup" parent="Entities" unique_id=1045230176 instance=ExtResource("7_lti4d")]
+[node name="ItemPickup" parent="Entities" unique_id=1045230176 groups=["Keycard"] instance=ExtResource("7_lti4d")]
 position = Vector2(391, 582)
 item_id = &"TempKeycard2"
 item_texture = ExtResource("8_g6voj")

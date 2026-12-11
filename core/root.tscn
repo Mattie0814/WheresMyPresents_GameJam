@@ -1,14 +1,9 @@
 [gd_scene format=3 uid="uid://bygtti40xw53k"]
 
 [ext_resource type="Script" uid="uid://03xqjv28w2fh" path="res://core/root.gd" id="1_vjmbu"]
-[ext_resource type="Script" uid="uid://bjfo0nvigjmdu" path="res://core/ui/button_effect.gd" id="3_4uwrr"]
 [ext_resource type="Script" uid="uid://didctbbtgijyh" path="res://core/camera_2d.gd" id="4_vjmbu"]
 [ext_resource type="PackedScene" uid="uid://1pchgervxi1b" path="res://core/ui/hud.tscn" id="5_4uwrr"]
-
-[sub_resource type="LabelSettings" id="LabelSettings_b8t6d"]
-font_size = 64
-outline_size = 12
-outline_color = Color(0, 0, 0, 1)
+[ext_resource type="PackedScene" uid="uid://drmqkc03xnuvu" path="res://UI/Main Menu.tscn" id="6_main_menu"]
 
 [node name="Root" type="Node2D" unique_id=48031836 groups=["Root"]]
 script = ExtResource("1_vjmbu")
@@ -19,58 +14,7 @@ next_level_id = &"LEVEL_TEMP_1"
 
 [node name="MainMenu" type="CanvasLayer" parent="." unique_id=275299248]
 
-[node name="Panel" type="Panel" parent="MainMenu" unique_id=1352211697]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="MainMenu/Panel" unique_id=34733289]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -347.0
-offset_top = -123.0
-offset_right = 347.0
-offset_bottom = 123.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/separation = 55
-
-[node name="Title" type="Label" parent="MainMenu/Panel/VBoxContainer" unique_id=402804863]
-layout_mode = 2
-text = "WHERES MY PRESENTS"
-label_settings = SubResource("LabelSettings_b8t6d")
-
-[node name="PlayButton" type="Button" parent="MainMenu/Panel/VBoxContainer" unique_id=831884140]
-layout_mode = 2
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 12
-theme_override_font_sizes/font_size = 48
-text = "PLAY"
-
-[node name="ButtonEffect" type="Node" parent="MainMenu/Panel/VBoxContainer/PlayButton" unique_id=1707986164]
-script = ExtResource("3_4uwrr")
-scale_offset = Vector2(1.1, 1.1)
-rotation_offset = 1.0
-anim_duration = 0.2
-
-[node name="QuitButton" type="Button" parent="MainMenu/Panel/VBoxContainer" unique_id=552716100]
-layout_mode = 2
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 12
-theme_override_font_sizes/font_size = 48
-text = "QUIT"
-
-[node name="ButtonEffect" type="Node" parent="MainMenu/Panel/VBoxContainer/QuitButton" unique_id=2118633987]
-script = ExtResource("3_4uwrr")
-scale_offset = Vector2(1.1, 1.1)
-rotation_offset = 1.0
-anim_duration = 0.2
+[node name="Menu" parent="MainMenu" unique_id=320371305 instance=ExtResource("6_main_menu")]
 
 [node name="Hud" parent="." unique_id=1072105700 instance=ExtResource("5_4uwrr")]
 

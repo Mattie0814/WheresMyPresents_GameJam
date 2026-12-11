@@ -970,5 +970,11 @@ offset_bottom = 85.0
 text = "LOCATION: TEMP_LEVEL_1"
 label_settings = SubResource("LabelSettings_6rpl1")
 
+[node name="KeycardPing" type="Polygon2D" parent="." unique_id=1061620430]
+visible = false
+z_index = 10
+color = Color(1, 0.85, 0.15, 1)
+polygon = PackedVector2Array(-12, 12, 0, -18, 12, 12, 5, 8, 5, 18, -5, 18, -5, 8)
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=837638939]
 libraries/ = SubResource("AnimationLibrary_0rd6n")
